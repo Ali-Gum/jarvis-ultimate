@@ -209,7 +209,7 @@ function runCommand(raw) {
     research(query);
     return;
   }
- const c = raw.toLocaleLowerCase('tr-TR').trim();
+
   if (!c) return;
 
   if (c.includes('saat')) {
