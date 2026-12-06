@@ -431,7 +431,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 }
 
 async function askJarvis(message) {
-  say('Yapay zekâ düşünüyor, lütfen bekleyin.');
+ $('status').textContent = 'Yapay zekâ düşünüyor, lütfen bekleyin.'; 
 
   try {
     const response = await fetch('/api/chat', {
