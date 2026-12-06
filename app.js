@@ -105,39 +105,72 @@ $('startTimer').onclick = () => {
   }, 1000);
 };
 
+
 async function weather(city) {
   if (!city) {
-    say('Hava durumunu öğrenmek için şehir adını söyleyin.');
+    say('Hangi konumun hava durumunu öğrenmek istersiniz?');
     return;
   }
 
   try {
-    const g = await fetch(
-      'https://geocoding-api.open-meteo.com/v1/search?name=' +
-      encodeURIComponent(city) + '&count=1&language=tr&format=json'
-    );
+    const cleanCity = city
+      .replace(/hava durumu|hava|durumu/gi, '')
+      .replace(/ilçesi|ilini|ilinde|ilçe/gi, '')
+      .trim();
 
-    const gd = await g.json();
+    const searchNames = [
+      cleanCity,
+      cleanCity.replace(/\s+/g, ', '),
+      'Defne, Hatay, Türkiye',
+      'Hatay, Türkiye'
+    ];
 
-    if (!gd.results?.length) {
-      say(city + ' için konum bulunamadı.');
+    let p = null;
+
+    for (const name of searchNames) {
+      if (!name) continue;
+
+      const url =
+        'https://geocoding-api.open-meteo.com/v1/search?name=' +
+        encodeURIComponent(name) +
+        '&count=10&language=tr&format=json';
+
+      const response = await fetch(url);
+      if (!response.ok) continue;
+
+      const data = await response.json();
+
+      if (data.results?.length) {
+        p = data.results.find(x =>
+          x.name.toLocaleLowerCase('tr-TR') ===
+          cleanCity.toLocaleLowerCase('tr-TR')
+        ) || data.results[0];
+
+        break;
+      }
+    }
+
+    if (!p) {
+      say(cleanCity + ' için konum bulunamadı.');
       return;
     }
 
-    const p = gd.results[0];
-
-    const r = await fetch(
+    const response = await fetch(
       `https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=auto`
     );
 
-    const j = await r.json();
+    if (!response.ok) throw new Error('Hava durumu alınamadı');
+
+    const data = await response.json();
+    const current = data.current;
 
     say(
-      `${p.name} hava durumu: ${j.current.temperature_2m} derece. ` +
-      `Nem yüzde ${j.current.relative_humidity_2m}. ` +
-      `Rüzgar ${j.current.wind_speed_10m} kilometre saat.`
+      `${p.name} hava durumu: ${current.temperature_2m} derece. ` +
+      `Nem yüzde ${current.relative_humidity_2m}. ` +
+      `Rüzgar saatte ${current.wind_speed_10m} kilometre.`
     );
-  } catch (e) {
+
+  } catch (error) {
     say('Hava durumu alınamadı. İnternet bağlantınızı kontrol edin.');
   }
 }
