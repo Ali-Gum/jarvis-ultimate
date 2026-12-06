@@ -122,10 +122,7 @@ if (cleanCity.toLocaleLowerCase('tr-TR').includes('defne')) {
 }
 
   try {
-    const cleanCity = city
-      .replace(/hava durumu|hava|durumu/gi, '')
-      .replace(/ilçesi|ilini|ilinde|ilçe/gi, '')
-      .trim();
+    
 
     const searchNames = [
       cleanCity,
