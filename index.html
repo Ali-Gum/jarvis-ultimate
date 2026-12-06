@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <title>J.A.R.V.I.S. Ultimate</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div class="eyebrow">STARK INDUSTRIES • PERSONAL ASSISTANT</div><h1>J.A.R.V.I.S.</h1><p id="status">Sistem hazır. Size nasıl yardımcı olabilirim?</p></header>
+    <section class="core-wrap">
+      <button id="mic" class="core" aria-label="Sesli komut başlat"><span>J</span><small>DOKUN • KONUŞ</small></button>
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="date" id="date"></div>
+    </section>
+    <section class="command">
+      <form id="commandForm"><input id="commandInput" autocomplete="off" placeholder="Bir komut yazın…"><button>Gönder</button></form>
+      <div class="quick">
+        <button data-cmd="Saat kaç?">Saat</button><button data-cmd="Bugün tarih ne?">Tarih</button><button data-cmd="Hava durumu">Hava</button><button data-cmd="Yardım">Yardım</button>
+      </div>
+    </section>
+    <section class="grid">
+      <article class="panel"><h2>Not defteri</h2><form id="noteForm"><input id="noteInput" placeholder="Yeni not…"><button>Kaydet</button></form><ul id="notes"></ul></article>
+      <article class="panel"><h2>Görevler</h2><form id="taskForm"><input id="taskInput" placeholder="Yeni görev…"><button>Ekle</button></form><ul id="tasks"></ul></article>
+      <article class="panel"><h2>Zamanlayıcı</h2><div class="timer-row"><input id="timerMinutes" type="number" min="1" max="180" value="5"><span>dakika</span><button id="startTimer">Başlat</button></div><p id="timerStatus">Beklemede</p></article>
+      <article class="panel"><h2>Kısayollar</h2><div class="links"><a href="https://www.google.com" target="_blank" rel="noopener">Google</a><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a><a href="https://maps.google.com" target="_blank" rel="noopener">Haritalar</a><a href="https://mail.google.com" target="_blank" rel="noopener">Gmail</a><a href="https://calendar.google.com" target="_blank" rel="noopener">Takvim</a><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a></div></article>
+    </section>
+    <footer>JARVIS Ultimate • Tarayıcı tabanlı yardımcı</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
