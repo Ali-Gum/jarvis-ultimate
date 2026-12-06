@@ -191,7 +191,7 @@ async function research(query) {
 }
 
 function runCommand(raw) {
- 
+const c = raw.toLocaleLowerCase('tr-TR').trim(); 
   if (pendingSource && /^(evet|evet aç|aç|hayır|hayir|istemiyorum)$/i.test(c)) {
     if (/^(evet|evet aç|aç)$/i.test(c)) {
       const source = pendingSource;
