@@ -1,13 +1,23 @@
 const $ = id => document.getElementById(id);
 
+let speaking = false;
+
 const say = text => {
   $('status').textContent = text;
-  if ('speechSynthesis' in window) {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'tr-TR';
-    speechSynthesis.speak(u);
-  }
+
+  if (!('speechSynthesis' in window)) return;
+
+  speechSynthesis.cancel();
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'tr-TR';
+  u.rate = 0.95;
+  u.pitch = 1;
+  u.onstart = () => speaking = true;
+  u.onend = () => speaking = false;
+  u.onerror = () => speaking = false;
+
+  speechSynthesis.speak(u);
 };
 
 function tick() {
