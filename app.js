@@ -211,22 +211,22 @@ function runCommand(raw) {
     openSite('https://web.whatsapp.com', 'WhatsApp açılıyor.');
     return;
   }
+if (c.includes('ara') || c.includes('google')) {
+  const q = raw
+    .replace(/google'da|google|internette/gi, '')
+    .replace(/\s*(arama yap|araştır|ara)\s*$/i, '')
+    .trim();
 
-  if (c.includes('ara') || c.includes('google')) {
-    const q = raw
-      .replace(/google'da|google|internette|ara|arama yap/gi, '')
-      .trim();
-
-    if (!q) {
-      openSite('https://www.google.com', 'Google açılıyor.');
-    } else {
-      openSite(
-        'https://www.google.com/search?q=' + encodeURIComponent(q),
-        q + ' için internette arama yapıyorum.'
-      );
-    }
+  if (!q) {
+    say('Ne araştırmamı istersiniz?');
     return;
   }
+
+  say(q + ' için Google üzerinde arama yapıyorum.');
+  location.href = 'https://www.google.com/search?q=' + encodeURIComponent(q);
+  return;
+}
+  
 
   if (c.includes('yardım')) {
     say(
