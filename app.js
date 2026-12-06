@@ -211,7 +211,7 @@ if (!c) return;
     return;
   }
 
-  if (!c) return;
+  
 
   if (c.includes('saat')) {
     say('Saat ' + new Date().toLocaleTimeString('tr-TR', {
