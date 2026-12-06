@@ -205,7 +205,7 @@ if (!c) return;
     return;
   }
 
-  if (c.startsWith('araştır ') || c.startsWith('arastir ')) {
+  if (c.includes('araştır') || c.includes('arastir')) {
     const query = raw.replace(/^(araştır|arastir)\s+/i, '').trim();
     research(query);
     return;
