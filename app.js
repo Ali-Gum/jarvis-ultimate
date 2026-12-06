@@ -216,10 +216,16 @@ if (!c) return;
   }
 
   if (c.includes('araştır') || c.includes('arastir')) {
-  say('ARAŞTIRMA KOMUTU ALGILANDI!');
-  return;
+  const query = raw.replace(/araştır|arastir/gi, '').trim();
+
+  if (!query) {
+    say('Ne araştırmamı istersiniz?');
+    return;
   }
 
+  research(query);
+  return;
+  }
   
 
   if (c.includes('saat')) {
