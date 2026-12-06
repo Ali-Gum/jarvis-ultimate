@@ -108,9 +108,18 @@ $('startTimer').onclick = () => {
 
 async function weather(city) {
   if (!city) {
-    say('Hangi konumun hava durumunu öğrenmek istersiniz?');
-    return;
-  }
+  say('Hangi konumun hava durumunu öğrenmek istersiniz?');
+  return;
+}
+
+const cleanCity = city
+  .replace(/hava durumu|hava|durumu/gi, '')
+  .replace(/ilçesi|ilini|ilinde|ilçe/gi, '')
+  .trim();
+
+if (cleanCity.toLocaleLowerCase('tr-TR').includes('defne')) {
+  city = 'Defne';
+}
 
   try {
     const cleanCity = city
