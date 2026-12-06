@@ -162,16 +162,7 @@ if (cleanCity.toLocaleLowerCase('tr-TR').includes('defne')) {
         break;
       }
     }
-if (
-  !p &&
-  cleanCity.toLocaleLowerCase('tr-TR').includes('defne')
-) {
-  p = {
-    name: 'Defne',
-    latitude: 36.1643,
-    longitude: 36.1111
-  };
-}
+
     if (!p) {
       say(cleanCity + ' için konum bulunamadı.');
       return;
