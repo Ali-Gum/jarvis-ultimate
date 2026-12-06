@@ -108,7 +108,7 @@ $('startTimer').onclick = () => {
 
 async function weather(city) {
 
-  say('YENİ HAVA KODU ÇALIŞIYOR'); 
+ say('Hava durumu kontrol ediliyor.');  
   if (!city) {
   say('Hangi konumun hava durumunu öğrenmek istersiniz?');
   return;
