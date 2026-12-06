@@ -197,7 +197,11 @@ function openSite(url, message) {
 
 let pendingSource = null;
 
-
+async function research(query) {
+  await askJarvis(
+    query + " hakkında Türkçe, anlaşılır ve ayrıntılı bilgi ver."
+  );
+}
 function runCommand(raw) {
 const c = raw.toLocaleLowerCase('tr-TR').trim(); 
 if (!c) return;  
