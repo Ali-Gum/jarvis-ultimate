@@ -191,7 +191,25 @@ async function research(query) {
 }
 
 function runCommand(raw) {
-  const c = raw.toLocaleLowerCase('tr-TR').trim();
+ 
+  if (pendingSource && /^(evet|evet aç|aç|hayır|hayir|istemiyorum)$/i.test(c)) {
+    if (/^(evet|evet aç|aç)$/i.test(c)) {
+      const source = pendingSource;
+      pendingSource = null;
+      openSite(source, 'Kaynak açılıyor.');
+    } else {
+      pendingSource = null;
+      say('Peki, kaynağı açmıyorum.');
+    }
+    return;
+  }
+
+  if (c.startsWith('araştır ') || c.startsWith('arastir ')) {
+    const query = raw.replace(/^(araştır|arastir)\s+/i, '').trim();
+    research(query);
+    return;
+  }
+ const c = raw.toLocaleLowerCase('tr-TR').trim();
   if (!c) return;
 
   if (c.includes('saat')) {
