@@ -375,7 +375,7 @@ if (c.includes('ara') || c.includes('google')) {
     return;
   }
 
-  say('Bu komutu henüz tanımıyorum. Yardım diyerek komutlarımı öğrenebilirsiniz.');
+ askJarvis(raw); 
 }
 
 $('commandForm').onsubmit = e => {
@@ -431,3 +431,26 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   });
 }
 
+async function askJarvis(message) {
+  say('Yapay zekâ düşünüyor, lütfen bekleyin.');
+
+  try {
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ message })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Bağlantı hatası');
+    }
+
+    say(data.answer);
+  } catch (error) {
+    say('Yapay zekâ bağlantısında sorun oluştu: ' + error.message);
+  }
+}
