@@ -198,6 +198,10 @@ function openSite(url, message) {
 let pendingSource = null;
 
 async function research(query) {
+  await askJarvis(
+    query + " hakkında Türkçe, anlaşılır ve ayrıntılı bilgi ver."
+  );
+}
   say('Araştırıyorum, lütfen bekleyin.');
 
   try {
