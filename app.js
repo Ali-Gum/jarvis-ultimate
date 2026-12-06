@@ -137,6 +137,59 @@ function openSite(url, message) {
   say(message);
 }
 
+let pendingSource = null;
+
+async function research(query) {
+  say('Araştırıyorum, lütfen bekleyin.');
+
+  try {
+    const url =
+      'https://tr.wikipedia.org/w/api.php?action=query&list=search&srsearch=' +
+      encodeURIComponent(query) +
+      '&format=json&origin=*&srlimit=1';
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Arama başarısız');
+
+    const data = await response.json();
+    const result = data.query.search[0];
+
+    if (!result) {
+      say('Bu konuda bilgi bulamadım.');
+      return;
+    }
+
+    const title = result.title;
+
+    const detailUrl =
+      'https://tr.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&titles=' +
+      encodeURIComponent(title) +
+      '&format=json&origin=*';
+
+    const detailResponse = await fetch(detailUrl);
+    if (!detailResponse.ok) throw new Error('Bilgi alınamadı');
+
+    const detailData = await detailResponse.json();
+    const pages = detailData.query.pages;
+    const page = Object.values(pages)[0];
+
+    const answer = page.extract || result.snippet.replace(/<[^>]*>/g, '');
+
+    pendingSource =
+      'https://tr.wikipedia.org/wiki/' +
+      encodeURIComponent(title.replace(/ /g, '_'));
+
+    say(
+      answer.slice(0, 900) +
+      '. Kaynağı açmamı ister misiniz? Evet veya hayır diyebilirsiniz.'
+    );
+
+  } catch (error) {
+    pendingSource = null;
+    say('Araştırma sırasında bir sorun oluştu. Tekrar deneyebilirsiniz.');
+  }
+}
+
 function runCommand(raw) {
   const c = raw.toLocaleLowerCase('tr-TR').trim();
   if (!c) return;
