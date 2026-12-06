@@ -206,10 +206,8 @@ if (!c) return;
   }
 
   if (c.includes('araştır') || c.includes('arastir')) {
-  const query = raw.replace(/araştır|arastir/gi, '').trim();  
-  console.log('JARVIS ARAŞTIRMA:', query);  
-    research(query);
-    return;
+  say('ARAŞTIRMA KOMUTU ALGILANDI!');
+  return;
   }
 
   
