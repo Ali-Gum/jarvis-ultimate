@@ -132,8 +132,15 @@ if (cleanCity.toLocaleLowerCase('tr-TR').includes('defne')) {
     ];
 
     let p = null;
-
+if (cleanCity.toLocaleLowerCase('tr-TR').includes('defne')) {
+  p = {
+    name: 'Defne',
+    latitude: 36.1643,
+    longitude: 36.1111
+  };
+}
     for (const name of searchNames) {
+    if (p) break; 
       if (!name) continue;
 
       const url =
