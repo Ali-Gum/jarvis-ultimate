@@ -223,7 +223,10 @@ if (c.includes('ara') || c.includes('google')) {
   }
 
   say(q + ' için Google üzerinde arama yapıyorum.');
-  location.href = 'https://www.google.com/search?q=' + encodeURIComponent(q);
+  openSite(
+  'https://www.google.com/search?q=' + encodeURIComponent(q),
+  q + ' için Google araması açılıyor.'
+);
   return;
 }
   
